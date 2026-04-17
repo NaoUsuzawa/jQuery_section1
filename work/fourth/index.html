@@ -61,6 +61,18 @@
       // ・連続で何回もホバーした時、手を止めているのにリストがスライドし続けないか
       // ・出てきたリストの上にホバーできるか
       // ※必ずレビュー前に上記挙動が問題ないか確認すること
+        $(function() {
+            $('.menu__list__title').hover(hoverIn, hoverOut);
+          function hoverIn() {
+            $(this).next('.menu__list__childList').stop().slideDown();
+            console.log($(this).next('.menu__list__childList'));
+          }
+          function hoverOut() {
+            $(this).next('.menu__list__childList').stop().slideUp();
+          }
+          hoverIn();
+          hoverOut();
+        });
     </script>
   </body>
 </html>
