@@ -102,8 +102,14 @@
       $(function() {
         $('select').change(showSelectedCategory);
         function showSelectedCategory() {
+          var selectedValue = $('select').val();
+
+          if (selectedValue === 'all') {
+            $('.list li').show();
+            return;
+          }
+
           $('.list li').each(function(index, element){
-            var selectedValue = $('select').val();
             var categoryType = $(element).data('category-type');
             if (selectedValue === categoryType) {
               $(element).show();
