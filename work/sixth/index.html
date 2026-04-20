@@ -15,7 +15,63 @@
   </div>
   <script src="../../common/js/jquery.js"></script>
   <script>
-    // 回答はここに書いてね
+    $(function() {
+
+      var currentPokemon = null;
+
+      $(document).on('click', '#pokemon_search', function() {
+        var id = Math.floor(Math.random() * 151) + 1;
+
+        $.ajax({
+          url: 'https://pokeapi.co/api/v2/pokemon/' + id,
+          method: 'GET'
+        }).done(function(data) {
+          currentPokemon = data;
+
+          let encountHtml =
+          `
+            <p class="name"></p>
+            <div>
+              <img class="img" src="" alt="">
+            </div>
+            <div>
+              <button class="btn" id="catch">捕まえる</button>
+              <button class="btn" data-js="reset">逃げる</button>
+            </div>
+          `
+          $('#wrapper').html(encountHtml);
+
+          $('.name').text(data.name);
+          $('.img').attr('src', data.sprites.front_default);
+        });
+      });
+
+      $(document).on('click', '#catch', function() {
+        if (Math.random() < 0.5) {
+          let doneHtml =
+          `
+            <p class="name">ゲットしました</p>
+            <div>
+              <img class="img" src="" alt="">
+            </div>
+            <button class="btn" data-js="reset">戻る</button>
+          `;
+          $('#wrapper').html(doneHtml);
+          $('.img').attr('src', currentPokemon.sprites.front_default);
+        } else {
+          let failHtml =
+          `
+            <p class="text">逃げられてしまった...</p>
+            <button class="btn mt" data-js="reset">戻る</button>
+          `;
+          $('#wrapper').html(failHtml);
+        }
+      });
+
+      $(document).on('click', '[data-js="reset"]', function() {
+        $('#wrapper').html('<button type="button" class="btn search-btn" id="pokemon_search">ポケモンを探す</button>');
+      });
+    });
   </script>
 </body>
 </html>
